@@ -1,0 +1,8 @@
+{
+  "appId": "com.akillidolap.app",
+  "appName": "Akıllı Dolap",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}
