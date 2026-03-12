@@ -1,4 +1,4 @@
-import { useStore } from '../../store/useStore';
+import { useStore } from '../../useStore';
 
 export function UrunCard({ urun }) {
   // Store'dan fonksiyonları alırken varsayılan boş fonksiyonlar atayalım ki çökmesin

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useStore } from '../../store/useStore';
+import { useStore } from '../../useStore';
 import { UrunForm } from './UrunForm';
 import { formatDate } from '../../utils/helpers';
 import { clampMinZero } from '../../utils/helpers';
@@ -14,8 +14,6 @@ export function UrunModal({ urunId, onClose }) {
   const urunSil = useStore((s) => s.urunSil);
   const stokAzalt = useStore((s) => s.stokAzalt);
   const stokArttir = useStore((s) => s.stokArttir);
-  const sonKazanilanPuan = useStore((s) => s.sonKazanilanPuan);
-  const sonKazanilanPuaniTemizle = useStore((s) => s.sonKazanilanPuaniTemizle);
 
   const [mod, setMod] = useState('goruntule'); // goruntule | duzenle | stok
   const [stokMiktar, setStokMiktar] = useState(1);
@@ -96,26 +94,6 @@ export function UrunModal({ urunId, onClose }) {
         <div className="p-6">
           {mod === 'goruntule' && (
             <>
-              {sonKazanilanPuan != null && sonKazanilanPuan !== 0 && (
-                <div
-                  className={`mb-4 rounded-lg px-4 py-3 text-sm font-medium ${
-                    sonKazanilanPuan > 0
-                      ? 'bg-dolap-50 text-dolap-800'
-                      : 'bg-red-50 text-red-700'
-                  }`}
-                >
-                  {sonKazanilanPuan > 0
-                    ? `✨ ${urun.ad} kullandınız! +${sonKazanilanPuan} puan kazandınız.`
-                    : `⚠️ ${urun.ad} son kullanma tarihi geçmişti. ${sonKazanilanPuan} puan.`}
-                  <button
-                    type="button"
-                    onClick={sonKazanilanPuaniTemizle}
-                    className="ml-2 text-xs underline opacity-80 hover:opacity-100"
-                  >
-                    Kapat
-                  </button>
-                </div>
-              )}
               <div className="mb-6 flex items-center gap-4">
                 <span className="text-4xl">{kategori?.ikon ?? '📦'}</span>
                 <div>
@@ -127,24 +105,24 @@ export function UrunModal({ urunId, onClose }) {
               </div>
               <dl className="space-y-2 text-sm">
                 <div>
-                  <dt className="text-slate-500">Kategori</dt>
-                  <dd>{kategori?.ad ?? urun.kategori}</dd>
+                  <dt className="text-slate-500 font-medium">Kategori</dt>
+                  <dd className="text-slate-900">{kategori?.ad ?? urun.kategori}</dd>
                 </div>
                 {urun.sonKullanmaTarihi && (
                   <div>
-                    <dt className="text-slate-500">Son kullanma tarihi</dt>
-                    <dd>{formatDate(urun.sonKullanmaTarihi)}</dd>
+                    <dt className="text-slate-500 font-medium">Son kullanma tarihi</dt>
+                    <dd className="text-slate-900">{formatDate(urun.sonKullanmaTarihi)}</dd>
                   </div>
                 )}
                 {urun.minimumStok != null && (
                   <div>
-                    <dt className="text-slate-500">Minimum stok</dt>
-                    <dd>{urun.minimumStok} {urun.birim}</dd>
+                    <dt className="text-slate-500 font-medium">Minimum stok</dt>
+                    <dd className="text-slate-900">{urun.minimumStok} {urun.birim}</dd>
                   </div>
                 )}
                 {urun.not && (
                   <div>
-                    <dt className="text-slate-500">Not</dt>
+                    <dt className="text-slate-500 font-medium">Not</dt>
                     <dd className="text-slate-700">{urun.not}</dd>
                   </div>
                 )}
@@ -153,7 +131,7 @@ export function UrunModal({ urunId, onClose }) {
                 <button
                   type="button"
                   onClick={() => setMod('duzenle')}
-                  className="rounded-lg bg-dolap-600 px-4 py-2 text-sm font-medium text-white hover:bg-dolap-700"
+                  className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
                 >
                   Düzenle
                 </button>
@@ -168,14 +146,14 @@ export function UrunModal({ urunId, onClose }) {
                   type="button"
                   onClick={handleUrunuBitirdim}
                   disabled={urun.miktar === 0}
-                  className="rounded-lg border border-dolap-300 bg-dolap-50 px-4 py-2 text-sm font-medium text-dolap-800 hover:bg-dolap-100 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm font-medium text-red-700 hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   ✓ Ürünü Bitirdim
                 </button>
                 <button
                   type="button"
                   onClick={handleSil}
-                  className="rounded-lg border border-red-200 px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50"
+                  className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-400 hover:text-red-600 hover:bg-red-50"
                 >
                   Sil
                 </button>
@@ -194,14 +172,9 @@ export function UrunModal({ urunId, onClose }) {
 
           {mod === 'stok' && (
             <div className="space-y-4">
-              {urun.sonKullanmaTarihi && (
-                <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">
-                  💡 Son kullanma tarihi yaklaşan ürünleri kullanarak puan kazanın! SKT geçmiş ürünlerde -25 puan.
-                </p>
-              )}
-              <p className="text-slate-600">Mevcut stok: {urun.miktar} {urun.birim}</p>
+              <p className="text-slate-600 font-medium">Mevcut stok: {urun.miktar} {urun.birim}</p>
               {stokHata && (
-                <div className="rounded-lg bg-red-50 px-4 py-2 text-sm text-red-700">{stokHata}</div>
+                <div className="rounded-lg bg-red-50 px-4 py-2 text-sm text-red-700 border border-red-100">{stokHata}</div>
               )}
               <div className="flex items-center gap-2">
                 <input
@@ -212,7 +185,7 @@ export function UrunModal({ urunId, onClose }) {
                     const v = parseInt(e.target.value, 10);
                     setStokMiktar(isNaN(v) || v < 0 ? 0 : v);
                   }}
-                  className="w-24 rounded-lg border border-slate-200 px-3 py-2 text-center focus:border-dolap-500 focus:outline-none focus:ring-2 focus:ring-dolap-500/20"
+                  className="w-24 rounded-lg border border-slate-200 px-3 py-2 text-center focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                 />
                 <span className="text-slate-600">{urun.birim}</span>
               </div>
@@ -220,7 +193,7 @@ export function UrunModal({ urunId, onClose }) {
                 <button
                   type="button"
                   onClick={handleStokArttir}
-                  className="flex-1 rounded-lg bg-dolap-600 py-2 font-medium text-white hover:bg-dolap-700"
+                  className="flex-1 rounded-lg bg-green-600 py-2 font-medium text-white hover:bg-green-700"
                 >
                   + Ekle
                 </button>
@@ -228,18 +201,17 @@ export function UrunModal({ urunId, onClose }) {
                   type="button"
                   onClick={handleStokAzalt}
                   disabled={urun.miktar === 0}
-                  className="flex-1 rounded-lg border border-slate-300 py-2 font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex-1 rounded-lg bg-orange-600 py-2 font-medium text-white hover:bg-orange-700 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   − Çıkar
                 </button>
               </div>
-              <p className="text-xs text-slate-500">Stok hiçbir zaman 0'ın altına düşmez.</p>
               <button
                 type="button"
                 onClick={() => setMod('goruntule')}
-                className="w-full rounded-lg border border-slate-300 py-2 text-slate-700 hover:bg-slate-50"
+                className="w-full rounded-lg border border-slate-300 py-2 text-slate-700 hover:bg-slate-50 font-medium"
               >
-                Geri
+                Vazgeç
               </button>
             </div>
           )}

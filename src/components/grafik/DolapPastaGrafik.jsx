@@ -1,4 +1,4 @@
-import { useStore } from '../../store/useStore';
+import { useStore } from '../../useStore';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts';
 
 export function DolapPastaGrafik() {

@@ -1,4 +1,4 @@
-import { useStore } from '../../store/useStore';
+import { useStore } from '../../useStore';
 
 export function KategoriSelect({ value, onChange, required }) {
   const kategoriler = useStore((s) => s.kategoriler);

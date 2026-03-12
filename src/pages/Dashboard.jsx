@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useStore } from '../store/useStore';
+import { useStore } from '../useStore';
 import { Header } from '../components/layout/Header';
 import { UrunCard } from '../components/urun/UrunCard';
 import { UrunForm } from '../components/urun/UrunForm';
